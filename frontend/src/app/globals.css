@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f2a2e;
+  --color-ink-soft: #1b3d42;
+  --color-mist: #f2f5f4;
+  --color-line: #d9e1df;
+  --color-muted: #55686a;
+  --color-brand: #0e6b66;
+  --color-brand-dark: #0a5753;
+  --color-brand-tint: #e3f0ee;
+  --color-saffron: #f2b03d;
+  --color-danger: #b42318;
+  --color-danger-tint: #fdeceb;
+  --color-success: #17663f;
+  --color-success-tint: #e6f4ec;
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-lift: 0 1px 2px rgb(15 42 46 / 0.06), 0 12px 32px -12px rgb(15 42 46 / 0.22);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+}
+
+/* One orchestrated moment: the example session on the landing page assembles itself once. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.session-card {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.session-row {
+  animation: reveal 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(450ms + var(--i, 0) * 110ms);
+}
+.alert-in {
+  animation: pop 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-card,
+  .session-row,
+  .alert-in {
+    animation: none;
+  }
+  .spinner {
+    animation-duration: 1.6s !important;
+  }
+}
